@@ -1,0 +1,146 @@
+/* Variables */
+:root {
+  --bg-color: #fff;
+  --text-color: #222;
+  --accent-color: #c0392b;
+}
+body.theme-dark {
+  --bg-color: #222;
+  --text-color: #eee;
+  --accent-color: #e67e22;
+}
+
+/* Global */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+}
+.section { padding: 2rem; }
+
+/* Navigation */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--accent-color);
+  color: #fff;
+  position: relative;
+}
+.nav__logo { font-weight: bold; }
+.nav__links { display: flex; gap: 1rem; }
+.nav__link { text-decoration: none; color: #fff; }
+.nav__checkbox { display: none; }
+.nav__toggle-theme {
+  background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #fff;
+}
+
+/* Hamburger */
+.nav__button { display: none; cursor: pointer; width: 30px; height: 25px; position: relative; }
+.nav__icon, .nav__icon::before, .nav__icon::after {
+  content: ''; display: block; background: #fff; height: 3px; width: 100%;
+  border-radius: 2px; position: absolute; transition: all 0.3s ease;
+}
+.nav__icon { top: 50%; transform: translateY(-50%); }
+.nav__icon::before { top: -10px; }
+.nav__icon::after { top: 10px; }
+.nav__checkbox:checked + .nav__button .nav__icon { background: transparent; }
+.nav__checkbox:checked + .nav__button .nav__icon::before { transform: rotate(45deg); top: 0; }
+.nav__checkbox:checked + .nav__button .nav__icon::after { transform: rotate(-45deg); top: 0; }
+
+@media (max-width: 768px) {
+  .nav__links {
+    display: none; flex-direction: column; background: var(--accent-color);
+    position: absolute; top: 60px; right: 0; width: 200px; padding: 1rem;
+    animation: slideIn 0.3s ease forwards;
+  }
+  .nav__checkbox:checked ~ .nav__links { display: flex; }
+  .nav__button { display: block; }
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hero */
+.hero {
+  text-align: center; padding: 4rem 1rem;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('https://images.unsplash.com/photo-1604908177522-432c13c37012') center/cover no-repeat;
+  color: #fff; animation: fadeIn 3s ease-in-out;
+}
+.hero__title { font-size: 2.5rem; }
+.hero__subtitle { font-size: 1.2rem; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 1rem; border: none; cursor: pointer; border-radius: 4px;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn:hover { transform: scale(1.05); }
+.btn--primary { background: var(--accent-color); color: #fff; }
+.btn--secondary { background: #555; color: #fff; }
+.btn--outline { background: transparent; border: 2px solid var(--accent-color); color: var(--accent-color); }
+
+/* Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+.card { background: var(--accent-color); color: #fff; padding: 1rem; border-radius: 8px; text}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #fff;
+  margin-right: 0.5rem;
+}
+.badge--success { background: green; }
+.badge--warning { background: orange; }
+.badge--info { background: blue; }
+
+/* Tooltips */
+.tooltip {
+  position: relative;
+  cursor: pointer;
+  margin-right: 1rem;
+}
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%; /* above the element */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+
+/* Progress Bars */
+.progress {
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 1rem 0;
+  height: 25px;
+}
+
+.progress__bar {
+  background: var(--accent-color);
+  color: #fff;
+  text-align: center;
+  line-height: 25px;
+  height: 100%;
+  width: 0;
+  transition: width 0.5s ease;
+}

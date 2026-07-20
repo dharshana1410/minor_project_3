@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Component Showcase Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav__logo">Component Library</div>
+    <input type="checkbox" id="nav-toggle" class="nav__checkbox">
+    <label for="nav-toggle" class="nav__button">
+      <span class="nav__icon"></span>
+    </label>
+    <nav class="nav__links">
+      <a href="#buttons" class="nav__link">Buttons</a>
+      <a href="#cards" class="nav__link">Cards</a>
+      <a href="#badges" class="nav__link">Badges</a>
+      <a href="#breadcrumbs" class="nav__link">Breadcrumbs</a>
+      <a href="#progress" class="nav__link">Progress</a>
+      <a href="#forms" class="nav__link">Forms</a>
+    </nav>
+    <button class="nav__toggle-theme">🌙</button>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <h1 class="hero__title">CSS Component Showcase</h1>
+    <p class="hero__subtitle">Reusable UI Elements with Pure CSS</p>
+  </section>
+
+  <!-- Buttons -->
+  <section id="buttons" class="section">
+    <h2>Buttons</h2>
+    <button class="btn btn--primary">Primary</button>
+    <button class="btn btn--secondary">Secondary</button>
+    <button class="btn btn--outline">Outline</button>
+  </section>
+
+  <!-- Cards -->
+  <section id="cards" class="section">
+    <h2>Responsive Cards</h2>
+    <div class="card-grid">
+      <div class="card">Card 1</div>
+      <div class="card">Card 2</div>
+      <div class="card">Card 3</div>
+      <div class="card">Card 4</div>
+    </div>
+  </section>
+
+<section id="badges" class="section">
+  <h2>Badges & Tooltips</h2>
+
+  <!-- Badges -->
+  <div>
+    <span class="badge badge--success">New</span>
+    <span class="badge badge--warning">Hot</span>
+    <span class="badge badge--info">Special</span>
+  </div>
+
+  <!-- Tooltips -->
+  <div style="margin-top:1rem;">
+    <span class="tooltip" data-tooltip="This dish is spicy!">Paneer Tikka</span>
+    <span class="tooltip" data-tooltip="Chef's recommendation">Butter Chicken</span>
+  </div>
+</section>
+
+
+  <!-- Breadcrumbs -->
+  <section id="breadcrumbs" class="section">
+    <h2>Breadcrumb Navigation</h2>
+    <nav class="breadcrumb">
+      <a href="#">Home</a> ›
+      <a href="#">Library</a> ›
+      <span>Components</span>
+    </nav>
+  </section>
+
+<section id="progress" class="section">
+  <h2>Form Completion Progress</h2>
+
+  <form id="progress-form">
+    <input type="text" id="name" class="input" placeholder="Enter your name"><br><br>
+    <input type="email" id="email" class="input" placeholder="Enter your email"><br><br>
+    <textarea id="message" class="input" placeholder="Your message"></textarea><br><br>
+    <button type="submit" id="submit-btn" class="btn btn--primary" disabled>Submit</button><br><br>
+  </form>
+
+  <div class="progress">
+    <div class="progress__bar" id="progress-bar" style="width: 0%">0%</div>
+  </div>
+</section>
+
+<script>
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const messageInput = document.getElementById('message');
+  const progressBar = document.getElementById('progress-bar');
+
+  function updateProgress() {
+    let filled = 0;
+
+    if (nameInput.value.trim() !== "") filled++;
+    if (emailInput.value.trim() !== "") filled++;
+    if (messageInput.value.trim() !== "") filled++;
+
+    const percent = Math.round((filled / 3) * 100);
+    progressBar.style.width = percent + "%";
+    progressBar.textContent = percent + "%";
+  }
+
+  nameInput.addEventListener('input', updateProgress);
+  emailInput.addEventListener('input', updateProgress);
+  messageInput.addEventListener('input', updateProgress);
+</script>
+
+
+
+  <!-- Dark/Light Mode Script -->
+  <script>
+    const toggleBtn = document.querySelector('.nav__toggle-theme');
+    const body = document.body;
+
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('theme-dark');
+      toggleBtn.textContent = '☀️';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('theme-dark');
+      if (body.classList.contains('theme-dark')) {
+        toggleBtn.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        toggleBtn.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+      }
+    });
+  </script>
+</body>
+</html>
